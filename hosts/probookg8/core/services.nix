@@ -27,5 +27,9 @@
   services.tumbler.enable = true;
   services.gnome.glib-networking.enable = true;
 
+  # Cloudflare One (WARP) client for remote access to the hgd1 site
+  # (10.10.0.0/16). Enrol once: warp-cli registration new buunk
+  services.cloudflare-warp.enable = true;
+
   age.identityPaths = [ "/home/jurre/.ssh/id_ed25519" ];
 }
