@@ -45,5 +45,8 @@ Thumbs.db
 *.temp
 *~
 
+# Local visual-validation captures and tool state
+.impeccable/
+
 # Logs
 *.log

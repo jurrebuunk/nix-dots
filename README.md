@@ -26,6 +26,8 @@ It also defines Nixy's operating style for this laptop: a calm, Nix-native assis
 | --- | --- | --- |
 | `surface3` | `hosts/surface3/` | `sudo nixos-rebuild switch --flake .#surface3` |
 | `probookg8` | `hosts/probookg8/` | `sudo nixos-rebuild switch --flake .#probookg8` |
+| `surface3-quickshell` | `hosts/surface3/quickshell.nix` | `sudo nixos-rebuild boot --flake .#surface3-quickshell` |
+| `probookg8-quickshell` | `hosts/probookg8/quickshell.nix` | `sudo nixos-rebuild boot --flake .#probookg8-quickshell` |
 
 Run rebuild commands from this repository on the corresponding machine.
 
@@ -36,7 +38,7 @@ Each host imports its own `hosts/<hostname>/core/` directory. These are independ
 - `hosts/probookg8/core/`: boot/kernel, Intel hardware, hibernation, networking, audio workarounds, Bluetooth, users, applications, services, Nix settings, overlays, and Python tools.
 - `hosts/surface3/core/`: boot/Surface kernel, hardware, power and sensor workarounds, networking, audio, Bluetooth, users/SSH, applications, services, and Nix settings.
 
-`configuration.nix` selects the host's hardware, core, shared desktop, optional development modules, and original state version. Blueman and pavucontrol belong only to the ProBook's package configuration. Tailscale and its routing/resume hooks have been removed.
+`configuration.nix` selects the host's hardware, core, shared desktop, optional development modules, and original state version. Base applications remain host-local; the opt-in Quickshell desktop adds its own connection/pairing tools on either machine. Tailscale and its routing/resume hooks have been removed.
 
 ### Desktop modules
 
@@ -44,8 +46,9 @@ Desktop environments are shared, opt-in NixOS modules:
 
 - `modules/desktop/niri/`: Niri, greetd, portals, locking, OSD, and the patched compositor; imported by `probookg8`.
 - `modules/desktop/gnome/`: GNOME, GDM, graphics support, and GNOME Tweaks; imported by `surface3`.
+- `modules/desktop/niri-quickshell/`: unpatched Nixpkgs Niri, a local Quickshell shell, Flatwork GTK/fonts/icons, and locked `jurre` autologin; selected only by the new `*-quickshell` profiles. See its [setup, security notes and validation guide](modules/desktop/niri-quickshell/README.md).
 
-Hardware workarounds and power policies stay in `hosts/`. Home Manager desktop and monitor settings are unchanged.
+Hardware workarounds and power policies stay in `hosts/`. The existing desktop and monitor configurations are untouched; Quickshell has independent Home Manager configuration under `home/desktop/niri-quickshell/`.
 
 ## Usage
 
