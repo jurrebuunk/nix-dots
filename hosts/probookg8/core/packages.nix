@@ -4,7 +4,6 @@
   environment.systemPackages = with pkgs; [
     git
     wget
-    fastfetch
     cava
     freerdp
     dialog
@@ -12,14 +11,10 @@
     curl
     iproute2
     netcat
-    firefox
     pavucontrol
-    blueman
     moonlight-qt
-    kanshi
     vlc
     screen
-    alacritty
     antigravity-cli
     rclone
     fuse3

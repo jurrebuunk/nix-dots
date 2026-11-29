@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  programs.firefox.enable = true;
   programs.git.enable = true;
   programs.nano.enable = true;
   environment.systemPackages = with pkgs; [
