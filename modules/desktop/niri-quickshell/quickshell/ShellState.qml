@@ -21,6 +21,7 @@ Scope {
     readonly property int volume: preview ? 90 : audio ? Math.round(audio.volume * 100) : 0
     readonly property bool muted: preview ? false : audio ? audio.muted : false
     readonly property bool haveAudio: preview || !!audio
+    readonly property bool bluetoothAudio: !preview && !!sink && !!sink.properties && sink.properties["device.api"] === "bluez5"
     property bool audioInitialized: false
     property var savedConnections: []
     property bool busy: false

@@ -33,10 +33,10 @@ let
     QtObject {
       readonly property var colors: ${builtins.toJSON theme.colors}
       readonly property var fonts: ${builtins.toJSON theme.fonts}
-      readonly property string wallpaper: ${builtins.toJSON (toString theme.wallpaper)}
+      readonly property string wallpaper: "${theme.wallpaper}"
       readonly property string iconTheme: ${builtins.toJSON theme.icons.name}
       readonly property int barHeight: ${toString theme.layout.bar.height}
-      readonly property real barSideRatio: ${toString (theme.layout.bar.sideMargin / 1920.0)}
+      readonly property int barSideMargin: ${toString theme.layout.bar.sideMargin}
       readonly property int panelWidth: ${toString theme.layout.panel.width}
       readonly property var launcherOrder: ${builtins.toJSON launcherOrder}
       readonly property string helper: "${helper}/bin/flatwork-shell-helper"

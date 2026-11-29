@@ -9,7 +9,10 @@ let
     text = ''
       export XDG_CURRENT_DESKTOP=niri
       export XDG_SESSION_TYPE=wayland
-      dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIRI_SOCKET
+      # Includes the Electron/X11 hints from niri's environment block so apps
+      # started from the shell (a systemd user service) behave like the original desktop.
+      dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIRI_SOCKET \
+        NIXOS_OZONE_WL ELECTRON_OZONE_PLATFORM_HINT ELECTRON_ENABLE_WAYLAND OZONE_PLATFORM XCURSOR_SIZE XCURSOR_THEME
       # Do not start the desktop UI unless gtklock confirms the compositor
       # has acquired the session lock. A failure ends the autologin session.
       if ! flatwork-lock; then
@@ -25,13 +28,17 @@ in
     inputs.flatwork-ui.homeManagerModules.gtk
     inputs.flatwork-ui.homeManagerModules.alacritty
     inputs.flatwork-ui.homeManagerModules.bash-prompt
+    inputs.flatwork-ui.homeManagerModules.firefox
+    inputs.flatwork-ui.homeManagerModules.fastfetch
+    ../../apps/thunar.nix
+    ../kanshi.nix
   ];
 
   home.stateVersion = lib.mkDefault "24.05";
   programs.bash.enable = true;
   home.packages = [
     desktop.shell desktop.lock desktop.helper
-    pkgs.alacritty pkgs.thunar pkgs.xwayland-satellite
+    pkgs.alacritty pkgs.xwayland-satellite
     pkgs.networkmanagerapplet pkgs.blueman pkgs.playerctl
     pkgs.grim pkgs.slurp pkgs.wl-clipboard
   ];
@@ -90,7 +97,8 @@ in
       ExecStart = "${desktop.shell}/bin/flatwork-shell";
       Restart = "on-failure";
       RestartSec = 2;
-      Environment = "PATH=${lib.makeBinPath [ pkgs.niri pkgs.systemd pkgs.bash pkgs.networkmanagerapplet pkgs.blueman ]}";
+      # Keep the user manager's PATH: applications launched from the shell
+      # (Firefox, Thunar, ...) inherit it. flatwork-shell prepends its own tools.
     };
     # Started by the lock-confirmed startup gate, never by autologin directly.
   };
@@ -105,4 +113,10 @@ in
     timeouts = [{ timeout = 300; command = "${desktop.lock}/bin/flatwork-lock"; }];
   };
   systemd.user.services.swayidle.Install.WantedBy = lib.mkForce [ ];
+
+  # niri.service pulls in xdg-desktop-autostart.target. The original bar had no
+  # tray, and the shell controls cover networking/Bluetooth, so keep the applets
+  # from autostarting (they remain available as regular applications).
+  xdg.configFile."autostart/nm-applet.desktop".text = "[Desktop Entry]\nType=Application\nName=nm-applet\nHidden=true\n";
+  xdg.configFile."autostart/blueman.desktop".text = "[Desktop Entry]\nType=Application\nName=blueman\nHidden=true\n";
 }

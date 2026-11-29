@@ -34,9 +34,10 @@ Scope {
         Column {
             id: list
             width: parent.width
-            spacing: 8
+            // Mako: 16px margin between toasts, at most five visible at once.
+            spacing: 16
             Repeater {
-                model: notifications.state.preview ? [] : server.trackedNotifications
+                model: notifications.state.preview ? [] : server.trackedNotifications.values.slice(-5)
                 delegate: Rectangle {
                     id: toast
                     required property var modelData
@@ -46,6 +47,15 @@ Scope {
                     border.width: 1
                     border.color: modelData.urgency === NotificationUrgency.Critical ? Theme.colors.error : Theme.colors.border
                     HoverHandler { id: toastHover }
+                    // Mako defaults: left click invokes the default action, right click dismisses.
+                    TapHandler {
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onTapped: (point, button) => {
+                            const action = toast.modelData.actions.find(a => a.identifier === "default");
+                            if (button === Qt.LeftButton && action) action.invoke();
+                            else toast.modelData.dismiss();
+                        }
+                    }
                     RowLayout {
                         id: toastContent
                         anchors { top: parent.top; left: parent.left; right: parent.right; margins: 12 }
@@ -141,7 +151,7 @@ Scope {
         WlrLayershell.layer: WlrLayer.Overlay
         readonly property bool brightness: notifications.state.osdKind === "brightness"
         readonly property int value: notifications.state.preview ? 90 : brightness ? (notifications.state.telemetry.brightness || 0) : notifications.state.volume
-        Rectangle { anchors.fill: parent; color: "transparent"; border.width: 1; border.color: Theme.colors.border }
+        Rectangle { anchors.fill: parent; color: "transparent"; border.width: 1; border.color: Theme.colors.accent }
         RowLayout {
             anchors { fill: parent; margins: 12 }
             spacing: 12

@@ -10,6 +10,16 @@ let
 in
 pkgs.writeText "niri-quickshell-config.kdl" ''
   prefer-no-csd
+  // Same Electron/X11 hints as the original desktop. Stock niri runs
+  // xwayland-satellite itself and sets DISPLAY.
+  environment {
+    XCURSOR_SIZE "${toString theme.cursor.size}"
+    XCURSOR_THEME "${theme.cursor.name}"
+    NIXOS_OZONE_WL ""
+    ELECTRON_OZONE_PLATFORM_HINT "x11"
+    ELECTRON_ENABLE_WAYLAND "0"
+    OZONE_PLATFORM "x11"
+  }
   cursor {
     xcursor-theme "${theme.cursor.name}"
     xcursor-size ${toString theme.cursor.size}

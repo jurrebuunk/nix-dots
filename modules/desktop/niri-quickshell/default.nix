@@ -8,8 +8,11 @@ let
     text = ''
       export XDG_CURRENT_DESKTOP=niri
       export XDG_SESSION_TYPE=wayland
+      # niri-session imports this environment (including NIRI_CONFIG) and runs
+      # niri.service, which activates graphical-session.target. Without it the
+      # portals, kanshi and other session units refuse to start.
       export NIRI_CONFIG="$HOME/.config/niri-quickshell/config.kdl"
-      exec niri --session --config "$NIRI_CONFIG"
+      exec niri-session
     '';
   };
 in
@@ -51,6 +54,16 @@ in
     services.udev.packages = [ pkgs.brightnessctl ];
     users.users.${cfg.user}.extraGroups = [ "video" ];
     xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+    # Thunar with the same plugins, thumbnails, mounts and xfconf settings
+    # storage as the original Niri desktop.
+    programs.thunar = {
+      enable = true;
+      plugins = with pkgs; [ thunar-archive-plugin thunar-volman ];
+    };
+    programs.xfconf.enable = true;
+    services.gvfs.enable = true;
+    services.tumbler.enable = true;
 
     # Both initial boot and a compositor restart return to the locked session.
     # gtklock authenticates cfg.user through declarative NixOS PAM configuration.
