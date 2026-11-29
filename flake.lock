@@ -22,16 +22,19 @@
     },
     "flatwork-ui": {
       "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1791914192,
-        "narHash": "sha256-Ay/SscUwVyLBQR3ED34Ta9Lu55h90otYSCTOrnLZewI=",
+        "lastModified": 1795984669,
+        "narHash": "sha256-8Ue2dFsJ5rbWba9w5thGeggqXASm4BJSEeXKKcgraRE=",
         "owner": "jurrebuunk",
         "repo": "flatwork-ui",
-        "rev": "c217473882c9d386770a50d5cc73dcb49950dd92",
+        "rev": "2201aebed0713d100eef93e173af295524130c60",
         "type": "github"
       },
       "original": {
