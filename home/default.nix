@@ -1,3 +1,5 @@
+# Personal Home Manager configuration on top of the Flatwork desktop, which
+# already sets up the user, the desktop and the themed applications.
 { inputs, ... }:
 
 {
@@ -5,17 +7,11 @@
     [
       inputs.nix-index-database.homeModules.default
       ./apps
-      ./desktop
       #./moonlight.nix
     ];
 
-  home = {
-    username = "jurre";
-    homeDirectory = "/home/jurre";
-    stateVersion = "24.05";
-  };
+  home.stateVersion = "24.05";
 
-  programs.bash.enable = true;
-
+  # This machine's Firefox profile predates the XDG location.
   programs.firefox.configPath = ".mozilla/firefox";
 }

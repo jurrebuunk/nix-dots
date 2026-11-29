@@ -15,7 +15,6 @@ It also defines Nixy's operating style for this laptop: a calm, Nix-native assis
 | `hosts/`     | Host-specific NixOS configuration     |
 | `home/`      | Home Manager configuration for users  |
 | `modules/`   | Shared modules (system, dev environments) |
-| `themes/`    | Themes and visual customizations      |
 | `flake.nix`  | Flake definition                      |
 | `flake.lock` | Locks dependencies                    |
 | `NIXY.md`    | Assistant persona and working style   |
@@ -26,8 +25,6 @@ It also defines Nixy's operating style for this laptop: a calm, Nix-native assis
 | --- | --- | --- |
 | `surface3` | `hosts/surface3/` | `sudo nixos-rebuild switch --flake .#surface3` |
 | `probookg8` | `hosts/probookg8/` | `sudo nixos-rebuild switch --flake .#probookg8` |
-| `surface3-quickshell` | `hosts/surface3/quickshell.nix` | `sudo nixos-rebuild boot --flake .#surface3-quickshell` |
-| `probookg8-quickshell` | `hosts/probookg8/quickshell.nix` | `sudo nixos-rebuild boot --flake .#probookg8-quickshell` |
 
 Run rebuild commands from this repository on the corresponding machine.
 
@@ -38,17 +35,16 @@ Each host imports its own `hosts/<hostname>/core/` directory. These are independ
 - `hosts/probookg8/core/`: boot/kernel, Intel hardware, hibernation, networking, audio workarounds, Bluetooth, users, applications, services, Nix settings, overlays, and Python tools.
 - `hosts/surface3/core/`: boot/Surface kernel, hardware, power and sensor workarounds, networking, audio, Bluetooth, users/SSH, applications, services, and Nix settings.
 
-`configuration.nix` selects the host's hardware, core, shared desktop, optional development modules, and original state version. Base applications remain host-local; the opt-in Quickshell desktop adds its own connection/pairing tools on either machine. Tailscale and its routing/resume hooks have been removed.
+`configuration.nix` selects the host's hardware, core, the desktop, optional development modules, and original state version.
 
-### Desktop modules
+### Desktop
 
-Desktop environments are shared, opt-in NixOS modules:
+The whole desktop comes from the [Flatwork UI](https://github.com/jurrebuunk/flatwork-ui) flake: greetd autologin into a gtklock-locked niri session, the Quickshell shell, and themed GTK, Firefox, Alacritty, Thunar, Fastfetch and Bash. See its README for options and shortcuts.
 
-- `modules/desktop/niri/`: Niri, greetd, portals, locking, OSD, and the patched compositor; imported by `probookg8`.
-- `modules/desktop/gnome/`: GNOME, GDM, graphics support, and GNOME Tweaks; imported by `surface3`.
-- `modules/desktop/niri-quickshell/`: unpatched Nixpkgs Niri, a local Quickshell shell, Flatwork GTK/fonts/icons, and locked `jurre` autologin; selected only by the new `*-quickshell` profiles. See its [setup, security notes and validation guide](modules/desktop/niri-quickshell/README.md).
+- `modules/desktop.nix`: enables it for `jurre` with the `hue-gradient-design` theme and adds the kanshi monitor profiles (`home/kanshi.nix`). Both hosts import it.
+- Per host: the Firefox profile location, and on `probookg8` the Nemotron key (`flatwork.desktop.niri.extraBinds`) and personal Home Manager configuration (`home/`: applications, agents, Obsidian theme, nix-index).
 
-Hardware workarounds and power policies stay in `hosts/`. The existing desktop and monitor configurations are untouched; Quickshell has independent Home Manager configuration under `home/desktop/niri-quickshell/`.
+Hardware workarounds and power policies stay in `hosts/`. To change the desktop itself, change Flatwork UI and run `nix flake update flatwork-ui`.
 
 ## Usage
 
@@ -68,11 +64,7 @@ Hardware workarounds and power policies stay in `hosts/`. The existing desktop a
    ```bash
    sudo nixos-rebuild switch --flake .#<hostname>
    ```
-4. For a user with Home Manager:
-
-   ```bash
-   home-manager switch --flake .#<username>
-   ```
+Home Manager runs as part of the NixOS rebuild.
 
 ## Development Environments
 

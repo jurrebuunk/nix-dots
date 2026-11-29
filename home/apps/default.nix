@@ -180,12 +180,9 @@ in
 
 {
   imports = [
-    inputs.flatwork-ui.homeManagerModules.apps
-
     ./libreoffice.nix
     ./supersonic.nix
     ./agents
-    ./thunar.nix
     ./loupe.nix
   ];
 
