@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795984669,
-        "narHash": "sha256-8Ue2dFsJ5rbWba9w5thGeggqXASm4BJSEeXKKcgraRE=",
+        "lastModified": 1795986030,
+        "narHash": "sha256-fe4jnrdPzRE00/djJ6VawOtr5AkeyDZyvFs3jJ4QZaE=",
         "owner": "jurrebuunk",
         "repo": "flatwork-ui",
-        "rev": "2201aebed0713d100eef93e173af295524130c60",
+        "rev": "4b83918ed76614456f697d9a023272e9d44246ae",
         "type": "github"
       },
       "original": {
